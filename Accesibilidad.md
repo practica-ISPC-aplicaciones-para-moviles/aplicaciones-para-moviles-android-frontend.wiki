@@ -73,5 +73,7 @@ activity_splash.xml | Vistas decorativas enfocables por TalkBack[32]. | Configur
 </body>
 </html>
 
+* **Verificación Automatizada:** Se ejecutó `./gradlew connectedDebugAndroidTest` con `AccessibilityChecks.enable().setRunChecksFromRootView(true)` en dispositivo físico, certificando **0 errores** de contraste, tamaño táctil (mínimo `48x48dp`) y etiquetado[24][33]
+
 ### 4. Metodología de Pruebas de Accesibilidad
 * **Accessibility Scanner (Google):** Herramienta oficial utilizada para auditar automáticamente la interfaz en busca de botones pequeños, elementos táctiles reducidos o contrastes deficientes (`WCAG 2.2 AA`).
