@@ -9,7 +9,7 @@ A continuación, puedes acceder de forma directa a las distintas secciones de la
 
 | Sección | Descripción |
 | :--- | :--- |
-| [**Documento IEEE 830**](https://docs.google.com/document/d/1L7RHo08NYPlwv7Eu4EYWFAa6pMuoNQeuAel_XPOghBY/edit?tab=t.0#heading=h.n2hfdzjfnnc5) | Especificación de requisitos de software actualizada al cierre de la Evidencia 5. |
+| [**Documento IEEE 830**](https://docs.google.com/document/d/1mLQ_atR6RqXldqTk6BVWohS3bJk9iXanbnPdSBx-hS4/edit?usp=sharing) | Especificación de requisitos de software actualizada al cierre de la Evidencia 5. |
 | [**ABP**](https://docs.google.com/document/d/1hK38viscNwW2wu8EMtRabsND6ejpJddIN0NStu4Snjw/edit?usp=sharing) | Documentación ABP de FlorApp Móvil. |
 | [**Póster Digital del Proyecto**](https://drive.google.com/file/d/13CgHDf9LBzmzSaYCVDLxYvgOaVP5N2UD/view?usp=drive_link) | Presentación gráfica e infografía resumen de FlorApp Móvil. |
 | [**Bitácora**](https://github.com/1Adevelopers/FlorAppMovil/wiki/Bitacora) | Documentación de trabajo, actas de reuniones y registros colaborativos. |
