@@ -57,5 +57,21 @@ Para garantizar una experiencia cómoda a usuarios con problemas de motricidad f
 * **Tipografía Dinámica (`sp`):** Las propiedades `textSize` se configuraron utilizando unidades `sp`, permitiendo que el texto escale de forma automática según la configuración global de accesibilidad del sistema operativo Android sin romper la maquetación.
 * **Asociación de Inputs:** Los campos `EditText` se integraron con contenedores `TextInputLayout` y la propiedad `hint` para asegurar una correcta lectura contextual por parte de TalkBack.
 
+<html>
+<body>
+<!--StartFragment--><div dir="auto" style="font-family: &quot;Google Sans&quot;, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-size: 11pt; color: rgb(31, 31, 31); line-height: 1.5;"><h4 style="font-size: 12pt; font-weight: bold; line-height: 1.4; color: rgb(31, 31, 31); font-family: &quot;Google Sans&quot;, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; margin-block: 10px 4px;"><b>4. Remediaciones de Accesibilidad Post-Auditoría y Verificación Automatizada</b></h4>
+
+Componente / Archivo XML | Hallazgo Detectado | Corrección Implementada | Caso / Validación
+-- | -- | -- | --
+navbar.xml | Íconos de navegación sin etiqueta para TalkBack[32]. | Incorporación de android:contentDescription descriptivo en imgFichas, imgContacto, imgPerfilLogin e imgGestion[32]. | TC-ACC-04 / AccesibilidadCompletaTest (Pass)
+item_ficha_gestion.xml y colors.xml | Contraste insuficiente (1.84:1) en etiqueta tvCategoria y colores pastel[32]. | Cambio de textColor a @color/texto_principal y ajuste de paleta en colors.xml superando el ratio 4.5:1 (WCAG 2.2 AA)[30][32]. | TC-ACC-05 / TextContrastViewCheck (Pass)
+activity_galeria.xml | spinnerCategorias sin texto legible para lectores de pantalla. | Agregado de android:contentDescription="Filtrar fichas por categoría" y android:minHeight="48dp". | SpeakableTextPresentCheck (Pass)
+item_ficha.xml, item_ficha_gestion.xml, activity_abm_fichas.xml | Imágenes y botón de confirmación (btnConfirmacion) sin descripción accesible[32]. | Incorporación de android:contentDescription en imgPlanta y btnConfirmacion[32]. | AccesibilidadCompletaTest (Pass)
+activity_splash.xml | Vistas decorativas enfocables por TalkBack[32]. | Configuración de android:importantForAccessibility="no" en elementos puramente decorativos[32]. | TC-ACC-04 (Pass)
+
+</div><!--EndFragment-->
+</body>
+</html>
+
 ### 4. Metodología de Pruebas de Accesibilidad
 * **Accessibility Scanner (Google):** Herramienta oficial utilizada para auditar automáticamente la interfaz en busca de botones pequeños, elementos táctiles reducidos o contrastes deficientes (`WCAG 2.2 AA`).
