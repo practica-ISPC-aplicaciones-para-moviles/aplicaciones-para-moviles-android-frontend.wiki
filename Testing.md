@@ -7,27 +7,29 @@
 | [Pruebas Unitarias de ViewModel y Validador](https://drive.google.com/drive/folders/1Vm_M_vNkEumfKqujJDLM1DuDjRJcf2we) | Evidencias y reporte HTML ejecutable (ZIP) de los tests locales sobre `ContactoViewModel` y `ContactoValidador`. |
 | [Pruebas de repositorio con MockWebServer](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-Unitarias-de-Red-y-Repositorio-con-MockWebServer-(%60ContactoRepositoryTest%60)) | Pruebas unitarias sobre `ContactoRepository` simulando respuestas HTTP (200 OK / 500 Error) en la PC sin backend real. |
 | [Flujo crítico con Espresso y Screen Object](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Flujo-critico-%E2%80%90-Espresso-y-Screen-Object) | Pruebas de UI instrumentadas en emulador/dispositivo para validar navegación y formularios de forma automatizada. |
-| [Pruebas Automatizadas E2E de Login con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium) | Suite de pruebas End-to-End (E2E) ejecutadas sobre la APK compilada para validar flujos de usuario completos. |
-| [Pruebas automatizadas E2E de Registro con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium-(Registro-de-Docentes)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el alta de nuevos usuarios y las validaciones de registro. |
-| [Pruebas automatizadas E2E de Ingreso con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-M%C3%B3viles-con-Appium-(Ingreso)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el Ingreso de usuario. |
-| [Pruebas Automatizadas de Seguridad API con Postman y Newman](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-Automatizadas-de-Seguridad-API-con-Postman-y-Newman) | Ejecución automatizada por consola (`FlorApp_Security_Collection.json`) validando acceso público `200 OK`, bloqueo anónimo `401`, emisión de tokens JWT (`profe@gmail.com`) y generación de reporte HTML (`htmlextra`). |
+| [Pruebas Automatizadas E2E de Login con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium) | Suite de pruebas End-to-End (E2E) ejecutadas sobre la APK compilada para validar flujos de usuario completos (`LoginTest.java` / `AUT-LOG-01`). |
+| [Pruebas automatizadas E2E de Registro con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium-(Registro-de-Docentes)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el alta de nuevos usuarios y las validaciones de registro (`RegisterAppiumTest.java`). |
+| [Pruebas automatizadas E2E de Ingreso con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-M%C3%B3viles-con-Appium-(Ingreso)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el Ingreso de usuario (`IngresoTest.java`). |
+| [Pruebas automatizadas E2E de Vista de Perfil con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium-(Perfil)) | Prueba automatizada End-to-End en dispositivo real con Appium y Java (`ProfileTest.java` — `TC-P-AUT-01`) para validar la visualización y datos de la vista de perfil de usuario. |
+| [Pruebas Automatizadas de Seguridad API con Postman y Newman](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-Automatizadas-de-Seguridad-API-con-Postman-y-Newman) | Ejecución automatizada por consola (`Postman/FlorApp_Security_Collection.json`) validando acceso público `200 OK`, bloqueo anónimo `401`, emisión de tokens JWT (`profe@gmail.com`) y generación de reporte HTML (`htmlextra`). |
 | [Suite de Pruebas Automatizadas del Servidor Django (APITestCase)](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Suite-de-Pruebas-Automatizadas-del-Servidor-Django-(%60APITestCase%60)) | Pruebas automatizadas de integración en backend (`python manage.py test`) validando autenticación JWT, aislamiento de especies por docente, validación de contacto y bloqueo Anti-IDOR `403 Forbidden`. |
 
+---
 
 # Guía de Ejecución de Pruebas - FlorApp Móvil
 
-Este documento detalla las instrucciones necesarias para ejecutar las **4 suites de pruebas automatizadas** y consultar los reportes de calidad del ecosistema FlorApp (Android Java 17 + Django REST Framework).
+Este documento detalla las instrucciones necesarias para ejecutar las **5 suites de pruebas automatizadas** y consultar los reportes de calidad del ecosistema FlorApp (Android Java 17 + Django REST Framework).
 
 ## Requisitos Previos y Configuración de Entorno
 - Android Studio (versión Iguana o superior recomendada) y JDK 17 configurado en el proyecto.
 - Python 3 con entorno virtual (`env`) configurado en el backend Django (`FlorAppMovilBack`).
-- Node.js y **Newman CLI** (`newman` + `newman-reporter-htmlextra`) instalados globalmente para pruebas de API.
+- Node.js con **Newman CLI** (`newman` + `newman-reporter-htmlextra`) para pruebas de API, y servidor **Appium** con driver `UiAutomator2` + variable de entorno `ANDROID_HOME` configurada para el submódulo Gradle `appium-tests`.
 - **Configuración de conexión local en Android (`app/build.gradle` y `local.properties`):**
   1. Verificar en `local.properties` la IPv4 local de la PC donde corre Django (`florapp.ip=192.168.1.6`).
   2. Abrir `app/build.gradle`, **comentar la dirección de producción de PythonAnywhere** y **descomentar la dirección para conexión local**, luego ejecutar **Sync Now** en Gradle.
 - **Requisito de Teléfono Móvil Físico según la Suite:**
   - **Suites 1, 3 y 4 (JUnit/MockWebServer, Postman/Newman y Django `APITestCase`):** Teléfono físico **NO REQUERIDO**.
-  - **Suite 2 (Pruebas Instrumentadas Espresso y Accesibilidad):** Teléfono físico **OBLIGATORIO** conectado por USB (Android 8.0 / API 26 o superior, con Depuración USB habilitada).
+  - **Suites 2 y 5 (Pruebas Instrumentadas Espresso/Accesibilidad y Pruebas E2E con Appium):** Teléfono físico (o emulador configurado) **OBLIGATORIO** conectado por USB (Android 8.0 / API 26 o superior, con Depuración USB habilitada).
 
 ---
 
@@ -101,7 +103,7 @@ Start-Process "app\build\reports\androidTests\connected\index.html"
 
 ## 3. Pruebas Automatizadas de Seguridad API con Postman y Newman CLI
 
-Verifican en bloque los controles de acceso público (`200 OK` en `/api/flora/especies/`), rechazo anónimo (`401 Unauthorized` en `/api/usuarios/`), emisión de tokens JWT (`POST /api/token/` con `profe@gmail.com` / `123456`) y acceso autenticado a rutas protegidas (`200 OK` en `/api/flora/especies/mis-especies/`).
+Verifican en bloque los controles de acceso público (`200 OK` en `/api/flora/especies/`), rechazo anónimo (`401 Unauthorized` en `/api/usuarios/`), emisión de tokens JWT (`POST /api/token/` con `profe@gmail.com` / `123456`) y acceso autenticado a rutas protegidas (`200 OK` en `/api/flora/especies/mis-especies/`) desde la carpeta `Postman/` del repositorio `FlorAppMovil`.
 
 - **Teléfono móvil físico:** **NO REQUERIDO** (corre desde la PC con Node.js/Newman CLI contra el backend Django encendido en `0.0.0.0:8000`).
 
@@ -141,151 +143,18 @@ python manage.py test
 ```
 
 ---
----
 
-# Pruebas Unitarias de ViewModel y Validador (Contacto)
+## 5. Pruebas Automatizadas E2E Móviles con Appium (`appium-tests`)
 
-Esta sección documenta las pruebas unitarias locales para la lógica de presentación (`ContactoViewModel`) y la validación de formularios (`ContactoValidador`). Verifican el comportamiento reactivo de la interfaz y las reglas de negocio en la PC sin necesidad de encender un emulador, conectar un dispositivo físico ni levantar el backend Django.
+Ejecutan pruebas funcionales de caja negra de extremo a extremo (E2E) sobre la APK compilada (`app-debug.apk`) desde el submódulo Gradle **`appium-tests`** (`appium-tests/build.gradle` y `appium-tests/src/`), cubriendo los flujos de **Ingreso** (`IngresoTest.java`), **Registro** (`RegisterAppiumTest.java`), **Login** (`LoginTest.java` — `AUT-LOG-01`) y **Vista de Perfil** (`ProfileTest.java` — `TC-P-AUT-01`).
 
-| Dato | Valor |
-| :--- | :--- |
-| **Herramientas** | JUnit 4 + Mockito (`org.mockito:mockito-core:4.8.0`) + ArchTaskExecutor |
-| **Lenguaje / Framework** | Java 17 + JUnit 4 |
-| **Tipo de prueba** | Unitaria local en JVM (corre en la PC; **teléfono móvil físico NO requerido**) |
-| **Clases probadas** | `com.ispc.florappmovil.ui.contacto.ContactoViewModel`<br>`com.ispc.florappmovil.util.ContactoValidador` |
-| **Clases de test** | `app/src/test/java/com/ispc/florappmovil/ui/contacto/ContactoViewModelTest.java`<br>`app/src/test/java/com/ispc/florappmovil/util/ContactoValidadorTest.java` |
-| **Responsables** | M. Florencia Lorenzati / Ignacio Bentivoglio / Darío Bosque |
-| **Reportes** | [Capturas y Reporte HTML (Drive)](https://drive.google.com/drive/folders/1Vm_M_vNkEumfKqujJDLM1DuDjRJcf2we) |
+- **Teléfono móvil físico:** **OBLIGATORIO** (conectado por USB con Depuración USB habilitada, servidor **Appium** iniciado en consola, variable `ANDROID_HOME` configurada, backend Django corriendo en `0.0.0.0:8000` y URL local descomentada en `app/build.gradle`).
 
----
-
-## 1. ¿Qué es cada cosa y para qué sirven estas pruebas?
-
-### Mockito y pruebas de ViewModel (`AUT-UNIT-02`)
-Un `ViewModel` gestiona los estados de la interfaz gráfica a través de `LiveData`. Para probarlo de forma aislada sin depender del servidor ni de la base de datos real, se utiliza **Mockito** para crear un repositorio simulado (`@Mock`).
-- El *mock* simula respuestas instantáneas (éxito o excepción de red) y se comprueba que el `ViewModel` exponga los mensajes correctos a la vista.
-
-### Pruebas de validación (`AUT-UNIT-03`)
-Son pruebas de lógica pura creadas con **JUnit 4**. Evalúan métodos estáticos o utilitarios (`ContactoValidador`) aplicando **clases de equivalencia y valores límite** para garantizar que los datos ingresados por el usuario cumplan el formato y longitud obligatoria (3 a 30 caracteres) antes de disparar peticiones hacia `/api/interacciones/`.
-
----
-
-## 2. Capa probada: Lógica de presentación y validación
-
-En el módulo de contacto, las pruebas unitarias locales cubren las capas previas al envío HTTP (complementadas en la capa de red por `ContactoRepositoryTest` con MockWebServer):
-
-| Capa | Clase de Test | Técnica / Herramienta | Qué simula / verifica |
-| :--- | :--- | :--- | :--- |
-| **ViewModel** | `ContactoViewModelTest` (`AUT-UNIT-02`) | Mockito (`@Mock`) + `InstantTaskExecutorRule` | Simula la respuesta del repositorio y verifica la actualización reactiva del `LiveData` (`mensajeExito` / `mensajeError`). |
-| **Validador** | `ContactoValidadorTest` (`AUT-UNIT-03`) | JUnit 4 (Lógica pura) | Verifica restricciones de formato, vacíos, longitud mínima (3 caracteres), longitud máxima (30 caracteres) y caracteres permitidos en el campo Nombre. |
-
----
-
-## 3. Pruebas implementadas
-
-### Suite 1: `ContactoViewModelTest` (`AUT-UNIT-02`)
-- **Requerimiento / US:** `REQ-05` / `US-RF-05` / `CA-CTO-01`
-
-| ID Automatización | Método de Test | Caso / Respuesta del Mock | Verificación y Criterio de Éxito |
-| :--- | :--- | :--- | :--- |
-| **AUT-UNIT-02a** | `enviarConsultaExito_actualizaEstadoExitoso` | El mock del repositorio retorna `true`. | `ContactoViewModel` expone en `mensajeExito` el texto *"¡Consulta enviada con éxito!"*. |
-| **AUT-UNIT-02b** | `enviarConsultaError_actualizaEstadoError` | El mock del repositorio lanza una excepción (`IOException`). | `ContactoViewModel` captura el error y expone en `mensajeError` el texto *"Error al conectar con el servidor"*. |
-
----
-
-### Suite 2: `ContactoValidadorTest` (`AUT-UNIT-03`)
-- **Requerimiento / US:** `CA-CTO-03` / Tarea `[P2-03]`
-
-| ID Automatización | Método de Test | Dato de entrada evaluado | Resultado esperado | Criterio de validación |
-| :--- | :--- | :--- | :---: | :--- |
-| **AUT-UNIT-03a** | `valorValido_retornaTrue` | `"Pedro Perez"` | **`true`** | Cumple con longitud (3–30 caracteres) y caracteres alfabéticos permitidos. |
-| **AUT-UNIT-03b** | `valorVacio_retornaFalse` | `"   "` | **`false`** | Rechaza cadenas compuestas únicamente por espacios en blanco (`.trim()`). |
-| **AUT-UNIT-03c** | `valorEnLimiteInferior_retornaTrue` | `"Ana"` | **`true`** | Cumple con el límite inferior exacto de 3 caracteres. |
-| **AUT-UNIT-03d** | `valorFueraDeFormato_retornaFalse` | `"Pedro_#123"` | **`false`** | Rechaza caracteres especiales y números no permitidos. |
-| **AUT-UNIT-03e** | `valorExcedeLongitudMaxima_retornaFalse` | Cadena > 30 caracteres | **`false`** | Rechaza entradas que superan el tope `max_length=30` definido en Django. |
-
----
-
-## 4. Configuración en Gradle
-
-En el archivo `app/build.gradle`, dentro del bloque `dependencies`:
-
-```groovy
-testImplementation 'junit:junit:4.13.2'
-testImplementation 'org.mockito:mockito-core:4.8.0'
-testImplementation 'androidx.arch.core:core-testing:2.1.0' // Regla para ejecutar LiveData de forma síncrona en JVM
-```
-> Nota: La dependencia `core-testing` proporciona la regla `@Rule public InstantTaskExecutorRule`, imprescindible para que los observadores de `LiveData` respondan de manera síncrona dentro de la prueba unitaria.
-
----
-
-## 5. Ejecución de las pruebas
-
-No requiere encender el backend de Django, ni conectar teléfono físico o emulador.
-
-### Desde Android Studio
-1. Navegar en la vista de proyecto a `app/src/test/java/com/ispc/florappmovil/`.
-2. Hacer clic derecho sobre `ContactoViewModelTest.java` o `ContactoValidadorTest.java`.
-3. Seleccionar **Run 'ContactoViewModelTest'** (o presionar `Ctrl + Shift + F10`).
-
-### Desde la terminal CMD (Windows)
-Ubicarse en la raíz del proyecto Android (`E:\ispc\mobile\practica_final_regular\FlorAppMovil`):
-```cmd
-:: Ejecutar únicamente la suite del ViewModel
-gradlew.bat :app:testDebugUnitTest --tests "*ContactoViewModelTest"
-
-:: Ejecutar únicamente la suite del Validador
-gradlew.bat :app:testDebugUnitTest --tests "*ContactoValidadorTest"
-
-:: Ejecutar la suite completa de pruebas unitarias locales
-gradlew.bat :app:cleanTestDebugUnitTest :app:testDebugUnitTest
-```
-
-### Desde PowerShell / Terminal de Android Studio
-```powershell
-.\gradlew.bat :app:testDebugUnitTest --tests "*ContactoViewModelTest"
-.\gradlew.bat :app:testDebugUnitTest --tests "*ContactoValidadorTest"
-.\gradlew.bat :app:cleanTestDebugUnitTest :app:testDebugUnitTest
-```
-
-### Visualización del reporte HTML
-El reporte consolidado se genera en `app/build/reports/tests/testDebugUnitTest/index.html`:
-- **Desde CMD:** `start app\build\reports\tests\testDebugUnitTest\index.html`
-- **Desde PowerShell:** `Start-Process "app\build\reports\tests\testDebugUnitTest\index.html"`
-
----
-
-## 6. Resultado de la ejecución
-
-| Fecha / Etapa | Entorno de Ejecución | Tests Ejecutados | Resultado | Evidencia |
-| :---: | :--- | :---: | :---: | :--- |
-| **12/10/2026** (Sprint 2) | Linux Lubuntu / Windows 10 — JVM 17 (Android Studio) | 6 de 6 pasaron | **100 % successful** (81 ms) | [Capturas y Reporte HTML (Drive)](https://drive.google.com/drive/folders/1Vm_M_vNkEumfKqujJDLM1DuDjRJcf2we) |
-| **Diciembre 2026** (Cierre Final) | Windows 10 — Gradle CLI / JVM 17 (`[P2-03]` / `[P3-01]`) | 100 % aprobados (`0` fallos) | **BUILD SUCCESSFUL** | Sincronizado en `Testing.md` y planilla `QA Test Cases` |
-
-```text
-==============================================================================
-BUILD SUCCESSFUL in 2s
-21 actionable tasks: 6 executed, 15 up-to-date
-
-Test Results:
-[PASSED] ContactoViewModelTest > enviarConsultaExito_actualizaEstadoExitoso
-[PASSED] ContactoViewModelTest > enviarConsultaError_actualizaEstadoError
-[PASSED] ContactoValidadorTest > valorValido_retornaTrue
-[PASSED] ContactoValidadorTest > valorVacio_retornaFalse
-[PASSED] ContactoValidadorTest > valorEnLimiteInferior_retornaTrue
-[PASSED] ContactoValidadorTest > valorFueraDeFormato_retornaFalse
-[PASSED] ContactoValidadorTest > valorExcedeLongitudMaxima_retornaFalse
-
-Tests completed, 0 failed, 0 skipped.
-==============================================================================
-```
-
----
-
-## 7. Problemas frecuentes y soluciones
-
-| Síntoma | Causa probable | Solución |
-| :--- | :--- | :--- |
-| `NullPointerException` al evaluar `LiveData` | El hilo de `LiveData` no está sincronizado en la JVM. | Agregar la regla `@Rule public InstantTaskExecutorRule instantExecutorRule = new InstantTaskExecutorRule();` en la clase de test. |
-| `Cannot resolve symbol Mockito` | Falta la dependencia `mockito-core` o ejecutar Sync. | Revisar `app/build.gradle` y presionar **Sync Now** en Android Studio. |
-| Test no detectado por Gradle | La clase de prueba quedó guardada en `src/main` o `src/androidTest`. | Asegurarse de que el archivo se encuentre bajo la ruta `app/src/test/java/...`. |
+### Preparación previa (Terminales separadas en CMD):
+1. Compilar la APK de depuración y comprobar la conexión ADB:
+   ```cmd
+   cd E:\ispc\mobile\practica_final_regular\FlorAppMovil
+   gradlew.bat assembleDebug
+   adb devices
+   ```
+2. En otra ventana de CMD, iniciar el servidor Appium:
