@@ -1,5 +1,3 @@
-# Sistema de Gestión de Riesgos de la Aplicación Móvil (FlorAppMovil)
-
 Este documento define la estructura de gobierno de ciberseguridad, monitoreo, auditoría y asignación de responsabilidades para mantener la confidencialidad, integridad y disponibilidad del ecosistema FlorApp (Android + Django REST Framework).
 
 ---
