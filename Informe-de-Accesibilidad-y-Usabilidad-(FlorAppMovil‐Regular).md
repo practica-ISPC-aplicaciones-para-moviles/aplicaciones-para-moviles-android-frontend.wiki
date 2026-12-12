@@ -1,5 +1,3 @@
-# Informe de Accesibilidad y Usabilidad (FlorAppMovil)
-
 **Proyecto:** FlorAppMovil  
 **Ecosistema:** Android (Cliente Mobile) + Django REST Framework (Backend API) + Angular (Frontend Web)  
 
