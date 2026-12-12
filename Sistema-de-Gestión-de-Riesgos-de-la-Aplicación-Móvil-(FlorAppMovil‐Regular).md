@@ -1,4 +1,3 @@
-```markdown
 # Sistema de Gestión de Riesgos de la Aplicación Móvil (FlorAppMovil)
 
 Este documento define la estructura de gobierno de ciberseguridad, monitoreo, auditoría y asignación de responsabilidades para mantener la confidencialidad, integridad y disponibilidad del ecosistema FlorApp (Android + Django REST Framework).
@@ -161,5 +160,3 @@ Conforme a la matriz oficial de QA del proyecto (QA Test Cases), se planificaron
 - **[Pull Request #90](https://github.com/1Adevelopers/moduloweb/pull/90/commits)** Implementación de autenticación JWT (aporte, parte de jwt ya estaba realizado por mis compañeros), serializador personalizado, permisos granulares y guards iniciales en Angular. *(María Florencia Lorenzati)*.
 - **[Pull Request #94](https://github.com/1Adevelopers/moduloweb/pull/94/commits)** Corrección y blindaje integral contra la vulnerabilidad IDOR (Backend + Frontend + Limpieza de interfaz). *(María Florencia Lorenzati)*.
 - **[Pull Request #88](https://github.com/1Adevelopers/moduloweb/pull/88)** Implementación de protección en serializadores y prevención de escalada de privilegios frente a modificación de roles por métodos PUT. *(Ignacio Martín Bentivoglio)*.
-
-```
