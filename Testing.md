@@ -10,7 +10,7 @@
 | [Pruebas de repositorio con MockWebServer](https://github.com/1Adevelopers/FlorAppMovil/wiki/Pruebas-de-repositorio-con-MockWebServer) | Pruebas unitarias sobre `ContactoRepository` simulando respuestas HTTP (200 OK / 500 Error) en la PC sin backend real. |
 | [Flujo crítico con Espresso y Screen Object](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Flujo-critico-%E2%80%90-Espresso-y-Screen-Object) | Pruebas de UI instrumentadas en emulador/dispositivo para validar navegación y formularios de forma automatizada. |
 | [Pruebas Automatizadas E2E de Login con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium) | Suite de pruebas End-to-End (E2E) ejecutadas sobre la APK compilada para validar flujos de usuario completos. |
-| [Pruebas automatizadas E2E de Registro con Appium](https://github.com/1Adevelopers/FlorAppMovil/wiki/Pruebas-automatizadas-con-Appium-(Registro-de-Docentes)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el alta de nuevos usuarios y las validaciones de registro. |
+| [Pruebas automatizadas E2E de Registro con Appium](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Pruebas-automatizadas-con-Appium-(Registro-de-Docentes)) | Pruebas de interfaz End-to-End en celular real con Appium para validar el alta de nuevos usuarios y las validaciones de registro. |
 
 # Guía de Ejecución de Pruebas - FlorApp Móvil
 
