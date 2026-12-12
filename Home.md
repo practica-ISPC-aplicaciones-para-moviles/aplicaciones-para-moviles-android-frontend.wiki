@@ -18,7 +18,7 @@ A continuación, puedes acceder de forma directa a las distintas secciones de la
 | [**Aplicaciones Móviles**](https://github.com/1Adevelopers/FlorAppMovil/wiki/Aplicaciones-M%C3%B3viles) | Documentación general de la app y especificaciones del producto. |
 | [**Ciberseguridad**](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Ciberseguridad) | Buenas prácticas, manejo de tokens y seguridad implementada. |
 | [**Testing**](https://github.com/practica-ISPC-aplicaciones-para-moviles/aplicaciones-para-moviles-android-frontend/wiki/Testing) | Casos de prueba, escenarios y validación de criterios de aceptación. |
-| [**Tablero Kanban**](https://github.com/orgs/1Adevelopers/projects/6) | Acceso directo al flujo de trabajo y seguimiento de issues en GitHub Projects. 
+| [**Tablero Kanban**](https://github.com/orgs/practica-ISPC-aplicaciones-para-moviles/projects/1) | Acceso directo al flujo de trabajo y seguimiento de issues en GitHub Projects. 
 | [**Fichas de Flora Nativa de Córdoba**](https://docs.google.com/document/d/1L7RHo08NYPlwv7Eu4EYWFAa6pMuoNQeuAel_XPOghBY/edit?tab=t.9k9bncmu1pot) | Álbum y registro de especies nativas para facilitar la carga de información. |
 
 ---
