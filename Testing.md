@@ -1,5 +1,3 @@
-## Testing
-
 | Documentos | Descripción |
 |------------|-------------------------------------------------------------|
 | [Plan de Pruebas](https://docs.google.com/document/d/1CpTFX1ShPrByQmJ5WfOoPoXpiX85eRLBTZM5mMKqPbs/edit?usp=sharing) | Documento marco que define la estrategia de QA, alcance, criterios de aceptación, herramientas y entornos de prueba. |
