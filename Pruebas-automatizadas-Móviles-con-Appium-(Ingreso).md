@@ -1,6 +1,3 @@
-#  Documentación de Pruebas Automatizadas Móviles (Appium)
-
-##  Resumen Ejecutivo
 Se implementó una suite de pruebas automatizadas de interfaz de usuario (UI) utilizando **Appium**, **JUnit** y **Selenium WebDriver** para garantizar la correcta renderización e integridad de los componentes iniciales de **FlorApp** en dispositivos físicos.
 
 ---
